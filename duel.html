@@ -8,11 +8,13 @@ h1{margin:0 0 10px;font-size:1.5rem}h1 a{color:inherit;text-decoration:none}
 video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#ffd6f5}#me{transform:scaleX(-1)}
 #msg{font-size:1.5rem;min-height:4rem;margin:10px 0}
 button,.b{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:14px;border:0;border-radius:30px;background:#ff2bd6;color:#1e1e2b;font:800 1.1rem system-ui;text-decoration:none;cursor:pointer}
-#wa{background:#25d366}[hidden]{display:none!important}small{display:block;margin-top:10px;font-weight:400}
+#wa,#cwa{background:#25d366}
+dialog{box-sizing:border-box;width:min(520px,calc(100% - 24px));max-height:92vh;padding:16px;border:3px solid #1e1e2b;border-radius:22px;background:#fff8d6}dialog::backdrop{background:rgba(12,9,36,.85)}#card{display:block;max-width:100%;max-height:52vh;margin:auto;border-radius:14px}[hidden]{display:none!important}small{display:block;margin-top:10px;font-weight:400}
 </style></head><body><main><h1><a href="./">← Blink</a></h1>
 <div class="v"><figure><video id="me" playsinline muted autoplay></video><figcaption id="you"></figcaption></figure><figure><video id="them" playsinline muted autoplay></video><figcaption id="friend"></figcaption></figure></div>
 <div id="msg" aria-live="assertive"></div>
 <button id="cam"></button><button id="nocamjoin" hidden></button><button id="blink" hidden></button><a id="wa" class="b" hidden></a><button id="ready" hidden></button><small id="note"></small></main>
+<dialog id="result"><canvas id="card" width="1080" height="1350"></canvas><button id="again"></button><button id="save"></button><button id="rshare" hidden></button><button id="cwa">WhatsApp</button></dialog>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search),room=Q.get("r"),host=!room;
@@ -21,6 +23,7 @@ const es=(Q.get("l")||saved||navigator.language||"").startsWith("es");
 const T=es?{cam:"Encender cámara",you:"Tú",friend:"Tu rival",wa:"Invitar por WhatsApp",nocamjoin:"Entrar sin cámara",blink:"He parpadeado",invite:"Te reto a no parpadear en Blink 👁️",wait:"Envía la invitación y espera aquí",joining:"Conectando…",load:"Cargando…",ready:"Estoy listo",waiting:"Esperando a tu rival…",face:"Enseña tu cara",go:"¡OJOS!",win:"¡Has ganado!",lose:"Has parpadeado. Pierdes.",gone:"Tu rival se ha ido. Vuelve a invitar.",err:"No se pudo conectar. Recarga la página.",nocam:"Permite la cámara y vuelve a intentarlo.",note:"En el duelo, tu vídeo se envía en directo a tu rival. Blink no lo graba."}
 :{cam:"Turn on camera",you:"You",friend:"Your friend",wa:"Invite on WhatsApp",nocamjoin:"Join without camera",blink:"I blinked",invite:"I challenge you to a staring contest on Blink 👁️",wait:"Send the invite, then wait here",joining:"Connecting…",load:"Loading…",ready:"I’m ready",waiting:"Waiting for your friend…",face:"Show your face",go:"EYES!",win:"You win!",lose:"You blinked. You lose.",gone:"Your friend left. Invite again.",err:"Couldn’t connect. Reload the page.",nocam:"Allow the camera and try again.",note:"In a duel your video goes live to your friend. Blink doesn’t record it."};
 document.documentElement.lang=es?"es":"en";for(const k of["cam","you","friend","wa","ready","note","nocamjoin","blink"])$(k).textContent=T[k];
+$("you").textContent+=" · "+(es?"Jugador ":"Player ")+(host?1:2);$("friend").textContent+=" · "+(es?"Jugador ":"Player ")+(host?2:1);
 const say=s=>$("msg").textContent=s,rnd=()=>"blinkduel-"+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>(n%36).toString(36)).join("");
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let stream,det,peer,conn,call,state="idle",ready={},set={},t0,base,thr,begun,mine,theirs,lostAt,last=0,nocam=false;
@@ -65,7 +68,7 @@ function video(c){c.on("stream",s=>{$("them").srcObject=s;$("them").play().catch
 function wire(c){c.on("open",()=>{conn=c;$("wa").hidden=true;reset();say("")});
  c.on("data",got);c.on("close",()=>{if(c!==conn)return;conn=null;state="idle";$("them").srcObject=null;$("ready").hidden=true;say(T.gone);if(host)$("wa").hidden=false})}
 const send=m=>conn&&conn.open&&conn.send(m);
-function reset(){state="idle";ready={};set={};mine=theirs=null;$("ready").hidden=false;$("ready").disabled=false}
+function reset(){snapMe=snapThem=null;$("result").close();state="idle";ready={};set={};mine=theirs=null;$("ready").hidden=false;$("ready").disabled=false}
 
 $("ready").onclick=()=>{if(state==="done")reset();$("ready").disabled=true;ready.me=true;send({t:"ready"});say(T.waiting);begin()};
 function begin(){if(ready.me&&ready.them&&state==="idle"){state="calib";t0=0;base=[];$("ready").hidden=true}}
@@ -75,11 +78,34 @@ function got(m){
  if(m.t==="ready"){if(state==="done"){const keep=ready.me;reset();ready.me=keep}ready.them=true;begin()}
  if(m.t==="set"){set.them=true;go()}
  if(m.t==="go")play();
- if(m.t==="blink"){theirs=m.s;if(mine!=null)end(mine>theirs)}
+ if(m.t==="blink"){snapThem=snap("them",false);theirs=m.s;if(mine!=null)end(mine>theirs)}
  if(m.t==="won"&&state!=="done")end(false)}
-function end(won){state="done";say((won?T.win:T.lose)+(theirs!=null||mine!=null?" "+Math.min(mine??1e9,theirs??1e9).toFixed(1)+" s":""));
+function end(won){if(state==="done")return;state="done";snapMe||=snap("me",true);snapThem||=snap("them",false);showCard(won,Math.min(mine??1e9,theirs??1e9));say((won?T.win:T.lose)+(theirs!=null||mine!=null?" "+Math.min(mine??1e9,theirs??1e9).toFixed(1)+" s":""));
  ready={};$("ready").hidden=false;$("ready").disabled=false}
-function blinked(s){mine=s;send({t:"blink",s});if(theirs!=null)end(mine>theirs);else{state="out";say(T.lose)}}
+function blinked(s){snapMe=snap("me",true);mine=s;send({t:"blink",s});if(theirs!=null)end(mine>theirs);else{state="out";say(T.lose)}}
+
+/* result card, like the one for the animal rounds */
+let snapMe=null,snapThem=null,file=null,shareText="";
+for(const[k,en,sp]of[["again","Rematch","Revancha"],["save","Save","Guardar"],["rshare","Share photo","Compartir foto"]])$(k).textContent=es?sp:en;
+const player=n=>(es?"Jugador ":"Player ")+n,myName=()=>player(host?1:2),otherName=()=>player(host?2:1);
+function snap(id,mirror){const v=$(id),c=document.createElement("canvas");c.width=490;c.height=620;const g=c.getContext("2d"),w=v.videoWidth,h=v.videoHeight;g.fillStyle="#ffd6f5";g.fillRect(0,0,490,620);
+ if(w&&h){const k=Math.max(490/w,620/h);if(mirror){g.translate(490,0);g.scale(-1,1)}g.drawImage(v,(490-w*k)/2,(620-h*k)/2,w*k,h*k)}else{g.font="200px serif";g.textAlign="center";g.fillText("🙈",245,380)}return c}
+async function showCard(won,secs){const c=$("card"),g=c.getContext("2d"),winner=won?myName():otherName(),title=es?"Gana "+winner:winner+" wins",t=secs.toFixed(1);
+ g.fillStyle="#2a2366";g.fillRect(0,0,1080,1350);g.textAlign="center";
+ const text=(str,y,size,col="#fff")=>{g.font=`900 ${size}px system-ui,sans-serif`;g.fillStyle=col;g.fillText(str,540,y,1000)};
+ text(title+"!",105,88,"#ffd23f");g.drawImage(snapMe,40,145);g.drawImage(snapThem,550,145);
+ g.font="900 40px system-ui,sans-serif";[[myName(),285],[otherName(),795]].forEach(([n,x])=>{g.fillStyle="#000a";g.fillRect(x-150,690,300,60);g.fillStyle="#fff";g.fillText(n,x,734,280)});
+ text(es?`Parpadeo a los ${t} segundos`:`Blink after ${t} seconds`,900,60);
+ const V=es?["Derrumbe espectacular.","Buen intento.","Tienes ojos de acero.","Leyenda. La ciencia quiere conocerte."]:["Magnificent collapse.","A brave effort.","Your eyes are made of steel.","Legendary. Scientists want a word."];
+ text(V[secs<5?0:secs<15?1:secs<30?2:3],985,44,"#ffd23f");text("easylandx.github.io/blink",1215,52,"#ffd23f");
+ shareText=`${title} 👁️ ${t} s · https://easylandx.github.io/blink/`;file=null;$("rshare").hidden=true;$("save").hidden=true;$("result").showModal();
+ try{const b=await new Promise(r=>c.toBlob(r,"image/png"));file=b&&new File([b],"blink.png",{type:"image/png"})}catch(e){}
+ $("save").hidden=!file;$("rshare").hidden=!(file&&navigator.canShare?.({files:[file]}))}
+$("again").onclick=()=>{$("result").close();$("ready").click()};
+$("cwa").onclick=()=>openWhatsApp(shareText);
+$("rshare").onclick=()=>navigator.share({files:[file],text:shareText}).catch(()=>{});
+$("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="blink.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$("result").onclick=e=>{if(e.target===$("result"))$("result").close()};
 
 function frame(){requestAnimationFrame(frame);const now=performance.now();$("blink").hidden=!(nocam&&state==="play");
  if(nocam){if(state==="calib"&&!set.me){t0||=now;const left=3-Math.floor((now-t0)/1000);if(left>0)return say(left);set.me=true;send({t:"set"});say(T.waiting);go()}
