@@ -49,7 +49,6 @@ button:disabled{opacity:.55;cursor:default}
 #stage{position:relative;flex:1;min-height:0;border-radius:26px;overflow:hidden;background:#0c0924;display:grid;place-items:center}
 #photo,#zoom{position:absolute;inset:0;width:100%;height:100%}
 #photo{object-fit:cover;touch-action:none;cursor:grab}
-#size{position:absolute;left:14px;bottom:12px;width:45%;accent-color:var(--sun)}
 #zoom{transform-origin:50% 40%}
 #emoji{position:relative;font-size:9rem}
 #who{position:absolute;left:10px;top:10px;background:#0009;padding:5px 12px;border-radius:99px;font-weight:800}
@@ -85,7 +84,7 @@ dialog h2{margin-bottom:8px}dialog p{margin-bottom:10px}
 <header><img id="logo" src="icon-192.png" alt="" width="38" height="38"><h1>Blink</h1><div id="time">0.0</div><div class="tools"><button type="button" id="lang"></button><a id="share" href="#" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button type="button" id="info">i</button></div></header>
 <div id="stage">
  <div id="zoom"><img id="photo" alt="" crossorigin="anonymous" hidden></div>
- <div id="emoji">🦉</div><div id="who"></div><input id="size" type="range" min="1" max="4" step="0.05" hidden><div id="count" aria-live="assertive"></div>
+ <div id="emoji">🦉</div><div id="who"></div><div id="count" aria-live="assertive"></div>
  <div id="call" hidden></div><video id="me" playsinline muted hidden></video>
 </div>
 <p id="line" aria-live="polite"></p>
@@ -132,7 +131,7 @@ en:{go:"Start",rival:"Rival",send:"Send",again:"Rematch",save:"Save",share:"Shar
  verdict:["Magnificent collapse.","A brave effort.","Your eyes are made of steel.","Legendary. Scientists want a word."],
  msg:(s,n)=>`I lasted ${s} seconds against ${n} 👁️ Beat me: ${URL_}`,invite:n=>`Can you out-stare ${n}? 👁️ ${URL_}`,
  me:"You",photo:"Photo",via:"via Wikimedia Commons",
- htitle:"How to play",help:["Press Start and allow the camera.","Keep your face in view and your eyes open. On blink, the clock freezes.","Rival changes your opponent. Drag or zoom the photo to line up its eyes. Send shares your time.","Against animals, your camera picture stays on your phone. It only leaves if you share it, or in a friend duel, where it goes live to your friend.","Play in good light. Take a break if your eyes feel sore."]},
+ htitle:"How to play",help:["Press Start and allow the camera.","Keep your face in view and your eyes open. On blink, the clock freezes.","Rival changes your opponent. Drag the photo to line up its eyes. Send shares your time.","Against animals, your camera picture stays on your phone. It only leaves if you share it, or in a friend duel, where it goes live to your friend.","Play in good light. Take a break if your eyes feel sore."]},
 es:{go:"Empezar",rival:"Rival",send:"Enviar",again:"Revancha",save:"Guardar",share:"Compartir foto",
  ready:n=>`${n} te espera. Pulsa Empezar y mantén los ojos abiertos.`,loading:"Calentando los ojos…",
  eyes:"¡OJOS!",face:"Enseña tu cara a la cámara",
@@ -144,7 +143,7 @@ es:{go:"Empezar",rival:"Rival",send:"Enviar",again:"Revancha",save:"Guardar",sha
  verdict:["Derrumbe espectacular.","Buen intento.","Tienes ojos de acero.","Leyenda. La ciencia quiere conocerte."],
  msg:(s,n)=>`He aguantado ${s} segundos contra ${n} 👁️ Supérame: ${URL_}`,invite:n=>`¿Puedes aguantarle la mirada a ${n}? 👁️ ${URL_}`,
  me:"Tú",photo:"Foto",via:"vía Wikimedia Commons",
- htitle:"Cómo se juega",help:["Pulsa Empezar y permite la cámara.","Mantén la cara a la vista y los ojos abiertos. Al parpadear, el reloj se congela.","Rival cambia de contrincante. Arrastra o amplía la foto para centrar sus ojos. Enviar comparte tu tiempo.","En el modo animales, la imagen de tu cámara se queda en tu móvil. Solo sale si la compartes, o en un duelo, donde tu rival la ve en directo.","Juega con buena luz. Descansa si notas los ojos cansados."]}};
+ htitle:"Cómo se juega",help:["Pulsa Empezar y permite la cámara.","Mantén la cara a la vista y los ojos abiertos. Al parpadear, el reloj se congela.","Rival cambia de contrincante. Arrastra la foto para centrar sus ojos. Enviar comparte tu tiempo.","En el modo animales, la imagen de tu cámara se queda en tu móvil. Solo sale si la compartes, o en un duelo, donde tu rival la ve en directo.","Juega con buena luz. Descansa si notas los ojos cansados."]}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get("blink-lang")||((navigator.language||"").startsWith("es")?"es":"en");
 let ri=0,state="idle",run=0,det=null,stream=null,lastTime=null,shot=null,file=null,audio=null,timers=[];
@@ -163,13 +162,13 @@ const cache={};
 function getPhoto(i){return cache[i]||=(async()=>{if(R[i].src)return{src:R[i].src};const r=await fetch("https://commons.wikimedia.org/w/api.php?format=json&origin=*&action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280&titles="+encodeURIComponent("File:"+R[i].f));
  const p=Object.values((await r.json()).query.pages)[0].imageinfo[0],m=p.extmetadata||{};
  return{src:p.thumburl,page:p.descriptionurl,author:new DOMParser().parseFromString(m.Artist?.value||"","text/html").body.textContent.trim().slice(0,50),lic:m.LicenseShortName?.value||""}})().catch(e=>{delete cache[i];throw e})}
-/* each viewer can drag and zoom a face; the choice stays on their phone */
-function frame_(i){try{const s=JSON.parse(store.get("blink-frame2-"+i));if(s&&s.z)return s}catch(e){}return{x:R[i].x,y:R[i].y,z:R[i].z}}
-function place(){const f=frame_(ri),p=$("photo"),pos=f.x*100+"% "+f.y*100+"%";p.style.objectPosition=pos;p.style.transformOrigin=pos;p.style.transform=`scale(${f.z})`;$("size").value=f.z}
+/* each viewer can drag a face; the choice stays on their phone */
+function frame_(i){try{const s=JSON.parse(store.get("blink-frame2-"+i));if(s&&s.z)return{...s,z:R[i].z}}catch(e){}return{x:R[i].x,y:R[i].y,z:R[i].z}}
+function place(){const f=frame_(ri),p=$("photo"),pos=f.x*100+"% "+f.y*100+"%";p.style.objectPosition=pos;p.style.transformOrigin=pos;p.style.transform=`scale(${f.z})`}
 const creditText=p=>[t().photo+": "+(p.author||"?"),p.lic,t().via].filter(Boolean).join(" · ");
-async function showRival(){const i=ri,img=$("photo");img.hidden=$("size").hidden=true;img.dataset.ok="";$("emoji").hidden=false;$("emoji").textContent=R[i].e;
+async function showRival(){const i=ri,img=$("photo");img.hidden=true;img.dataset.ok="";$("emoji").hidden=false;$("emoji").textContent=R[i].e;
  $("who").textContent=nm();$("credit").textContent="";$("rival").querySelector("span").textContent=R[(i+1)%R.length].e;
- try{const p=await getPhoto(i);if(i!==ri)return;img.onload=()=>{if(i!==ri)return;img.hidden=$("size").hidden=false;place();img.dataset.ok="1";$("emoji").hidden=true};
+ try{const p=await getPhoto(i);if(i!==ri)return;img.onload=()=>{if(i!==ri)return;img.hidden=false;place();img.dataset.ok="1";$("emoji").hidden=true};
   img.src=p.src;const a=document.createElement("a");a.href=p.page;a.target="_blank";a.rel="noopener";a.textContent=creditText(p);if(p.page)$("credit").replaceChildren(a)}catch(e){}}
 
 async function loadDetector(){if(det)return det;const v=await import(MP+"/vision_bundle.mjs"),files=await v.FilesetResolver.forVisionTasks(MP+"/wasm");
@@ -190,9 +189,9 @@ function eyes(){const r=det.detectForVideo($("me"),performance.now()),c=r.faceBl
 
 function stopAll(){unwink();run++;timers.forEach(clearTimeout);timers=[];stream?.getTracks().forEach(x=>x.stop());stream=null;$("me").srcObject=null;$("me").hidden=true;
  $("call").hidden=true;$("count").textContent="";$("zoom").style.transform="";document.querySelectorAll(".fly").forEach(e=>e.remove());window.speechSynthesis?.cancel();
- state="idle";$("size").hidden=!$("photo").dataset.ok;$("go").disabled=$("rival").disabled=false}
+ state="idle";$("go").disabled=$("rival").disabled=false}
 
-async function start(){if(state!=="idle")return;stopAll();state="busy";$("size").hidden=true;const id=run;$("go").disabled=$("rival").disabled=true;$("time").textContent=fmt(0);say(t().loading);
+async function start(){if(state!=="idle")return;stopAll();state="busy";const id=run;$("go").disabled=$("rival").disabled=true;$("time").textContent=fmt(0);say(t().loading);
  try{audio||=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
  speak(" ");
  let s;try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false})}
@@ -233,7 +232,7 @@ function trick(){const k=tn++%3;
 
 function cover(g,src,x,y,w,h,mirror,f={x:.5,y:.5,z:1}){const fx=f.x,fy=f.y;const sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight,k=Math.max(w/sw,h/sh)*f.z,cw=w/k,ch=h/k;
  g.save();if(mirror){g.translate(x*2+w,0);g.scale(-1,1)}g.drawImage(src,(sw-cw)*fx,(sh-ch)*fy,cw,ch,x,y,w,h);g.restore()}
-async function lose(s,away){state="done";$("size").hidden=true;
+async function lose(s,away){state="done";
  /* grab the frame first: this is the blink */
  const me=document.createElement("canvas"),v=$("me");me.width=v.videoWidth||640;me.height=v.videoHeight||480;me.getContext("2d").drawImage(v,0,0);
  me.videoWidth=me.width;me.videoHeight=me.height;
@@ -265,7 +264,6 @@ function draw(){$("duel").textContent=lang==="es"?"👥 Reta a un amigo":"👥 C
  lastTime=null;$("time").textContent=fmt(0);say(L.ready(nm()));showRival()}
 $("go").onclick=start;
 const save=f=>{store.set("blink-frame2-"+ri,JSON.stringify(f));place()};
-$("size").oninput=e=>save({...frame_(ri),z:+e.target.value});
 let drag=null;
 $("photo").onpointerdown=e=>{if(state!=="idle")return;drag={X:e.clientX,Y:e.clientY,f:frame_(ri)};e.target.setPointerCapture(e.pointerId)};
 $("photo").onpointermove=e=>{if(!drag)return;const b=$("stage"),c=v=>Math.min(1,Math.max(0,v));save({z:drag.f.z,x:c(drag.f.x-(e.clientX-drag.X)/b.clientWidth/drag.f.z),y:c(drag.f.y-(e.clientY-drag.Y)/b.clientHeight/drag.f.z)})};
@@ -273,7 +271,7 @@ $("photo").onpointerup=$("photo").onpointercancel=()=>drag=null;
 $("again").onclick=()=>{$("result").close();start()};
 $("rival").onclick=()=>{ri=(ri+1)%R.length;lastTime=null;$("time").textContent=fmt(0);say(t().ready(nm()));showRival()};
 $("send").onclick=()=>{const text=lastTime===null?t().invite(nm()):t().msg(fmt(lastTime),nm());
- if(navigator.share)navigator.share({text}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener")};
+ const m=encodeURIComponent(text);if(/iphone|ipad|ipod|android/i.test(navigator.userAgent))location.href="whatsapp://send?text="+m;else window.open("https://web.whatsapp.com/send?text="+m,"_blank","noopener")};
 $("rshare").onclick=()=>navigator.share({files:[file],text:t().msg(fmt(shot.s),nm())}).catch(()=>{});
 $("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="blink.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $("result").onclick=e=>{if(e.target===$("result"))$("result").close()};
