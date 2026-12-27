@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Blink! photo check</title>
+<style>body{margin:0;padding:8px;background:#2a2366;color:#fff;font:700 14px system-ui;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}figure{margin:0}div{aspect-ratio:3/4;overflow:hidden;border-radius:14px;background:#0c0924}img{width:100%;height:100%;object-fit:cover}</style></head><body><script>
+const R=[
+ {e:"🦉",f:"Owl face closeup.jpg",n:["Gertrude","Gertrude"],x:.5,y:.4,z:1},
+ {e:"🖼️",f:"Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",n:["Lisa","Lisa"],x:.47,y:.24,z:2.4},
+ {e:"🐸",f:"Froschaugen.jpg",n:["Paca","Paca"],x:.5,y:.4,z:1},
+ {e:"🐱",f:"Green-eyed white cat looking at camera.jpg",n:["Biscuit","Croqueta"],x:.5,y:.4,z:1},
+ {e:"🐦",f:"Balaeniceps rex (Schuhschnabel - Shoebill) - Weltvogelpark Walsrode 2010-10.jpg",n:["Barry","Benito"],x:.5,y:.35,z:1},
+ {e:"🐐",f:"Closeup goat portrait.jpg",n:["Nigel","Manolo"],x:.5,y:.4,z:1},
+ {e:"🦙",f:"Llama alpaca animal face.jpg",n:["Gustavo","Gustavo"],x:.5,y:.4,z:1}];
+R.forEach(async(r,i)=>{const f=document.createElement("figure"),d=document.createElement("div"),c=document.createElement("figcaption");c.textContent=i+1+". "+r.n[0];f.append(d,c);document.body.append(f);
+try{const j=await(await fetch("https://commons.wikimedia.org/w/api.php?format=json&origin=*&action=query&prop=imageinfo&iiprop=url&iiurlwidth=960&titles="+encodeURIComponent("File:"+r.f))).json();
+const m=new Image(),pos=r.x*100+"% "+r.y*100+"%";m.src=Object.values(j.query.pages)[0].imageinfo[0].thumburl;m.style.cssText=`object-position:${pos};transform-origin:${pos};transform:scale(${r.z})`;d.append(m)}catch(e){c.textContent+=" (photo missing)"}});
+</script></body></html>
