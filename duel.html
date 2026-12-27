@@ -53,10 +53,7 @@ const openWhatsApp = text => {
   const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
   const web = "https://wa.me/?text=" + q;
   if (android) location.href = "intent://send?text=" + q + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"; // straight into the app, wa.me only if it is not installed
-  else if (ios) {
-    if (navigator.standalone) location.href = "whatsapp://send?text=" + q; // home-screen app: the wa.me page would stay inside an in-app browser
-    else { const a = document.createElement("a"); a.href = web; document.body.appendChild(a); a.click(); a.remove(); } // Safari: universal link, same tab
-  }
+  else if (ios) location.href = "whatsapp://send?text=" + q; // app and Safari: straight to WhatsApp, no web page
   else openLink("https://web.whatsapp.com/send?text=" + q);
 };
 function connect(){peer=host?new Peer(rnd()):new Peer();
