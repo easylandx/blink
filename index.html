@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blink! Staring contest</title>
+<meta name="description" content="A staring contest against an owl, a frog or the Mona Lisa. Your camera spots the blink. English and Spanish.">
+<meta name="theme-color" content="#2a2366">
+<link rel="canonical" href="https://easylandx.github.io/blink/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Blink!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blink!">
+<meta property="og:title" content="Blink! Can you beat the owl?">
+<meta property="og:description" content="A staring contest against an owl, a frog or the Mona Lisa. Your camera spots the blink.">
+<meta property="og:url" content="https://easylandx.github.io/blink/">
+<meta property="og:image" content="https://easylandx.github.io/blink/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://easylandx.github.io/blink/og.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C32H6BV2R3');
+</script>
+<style>
+:root{--ink:#140f33;--bg:#2a2366;--sun:#ffd23f}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:#fff}
+main{height:100vh;height:100dvh;max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:12px}
+header{display:flex;gap:8px;align-items:center}
+h1{font-size:1.8rem;color:var(--sun)}
+#time{flex:1;text-align:center;font:800 1.5rem ui-monospace,monospace}
+button,.btn{font:inherit;font-weight:800;color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:#fff;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+.tools{display:flex;gap:8px}
+.tools button{width:40px;height:40px;padding:0;border-radius:50%;box-shadow:none;display:grid;place-items:center}
+#lang{overflow:hidden;line-height:0}#lang svg{width:100%;height:100%;display:block}#info{background:var(--sun);font:italic 800 1.25rem Georgia,serif}
+#stage{position:relative;flex:1;min-height:0;border-radius:26px;overflow:hidden;background:#0c0924;display:grid;place-items:center}
+#photo,#zoom{position:absolute;inset:0;width:100%;height:100%}
+#photo{object-fit:cover;touch-action:none;cursor:grab}
+#size{position:absolute;left:14px;bottom:12px;width:45%;accent-color:var(--sun)}
+#zoom{transform-origin:50% 40%}
+#emoji{position:relative;font-size:9rem}
+#who{position:absolute;left:10px;top:10px;background:#0009;padding:5px 12px;border-radius:99px;font-weight:800}
+#me{position:absolute;right:10px;bottom:10px;width:30%;max-width:170px;aspect-ratio:3/4;object-fit:cover;transform:scaleX(-1);border:3px solid var(--sun);border-radius:18px;background:#000}
+#count{position:relative;font-size:clamp(3rem,18vw,7rem);font-weight:900;text-align:center;text-shadow:0 4px 0 var(--ink),0 0 30px #000;padding:10px}
+.fly{position:absolute;font-size:6rem;pointer-events:none;animation:fly 1.3s linear forwards}
+@keyframes fly{from{left:-30%;transform:rotate(-30deg)}to{left:110%;transform:rotate(390deg)}}
+#call{position:absolute;top:52px;left:10px;right:10px;background:#fff;color:var(--ink);border-radius:18px;padding:12px;font-weight:800;animation:ring .2s 8 alternate}
+@keyframes ring{to{transform:translateX(7px)}}
+#line{min-height:2.7em;text-align:center;font-weight:700;line-height:1.35}
+#credit{text-align:center;font-size:.68rem;opacity:.75;min-height:1.2em}#credit a{color:inherit}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:4px}
+nav button{border-radius:22px;padding:10px 0;font-size:1rem}
+nav span{display:block;font-size:2rem;line-height:1.2}
+#go{background:var(--sun)}#send{background:#25d366}
+footer{text-align:center;font-size:.75rem}footer a{color:inherit}
+dialog{width:min(520px,calc(100% - 24px));max-height:92vh;margin:auto;padding:16px;border:3px solid var(--ink);border-radius:22px;background:#fff8d6;color:var(--ink);line-height:1.5}
+dialog::backdrop{background:rgba(12,9,36,.85)}
+dialog h2{margin-bottom:8px}dialog p{margin-bottom:10px}
+#card{display:block;width:auto;max-width:100%;max-height:60vh;margin:0 auto 14px;border-radius:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.row svg{width:20px;height:20px;fill:var(--ink)}
+@media(max-height:640px){main{gap:6px}nav button{padding:4px 0}nav span{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){#zoom{transform:none!important}#call{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Blink!</h1><div id="time">0.0</div><div class="tools"><button type="button" id="lang"></button><button type="button" id="info">i</button></div></header>
+<div id="stage">
+ <div id="zoom"><img id="photo" alt="" crossorigin="anonymous" hidden></div>
+ <div id="emoji">🦉</div><div id="who"></div><input id="size" type="range" min="1" max="4" step="0.05" hidden><div id="count" aria-live="assertive"></div>
+ <div id="call" hidden></div><video id="me" playsinline muted hidden></video>
+</div>
+<p id="line" aria-live="polite"></p>
+<div id="credit"></div>
+<nav>
+ <button type="button" id="go"><span>👁️</span><b></b></button>
+ <button type="button" id="rival"><span>🦉</span><b></b></button>
+ <button type="button" id="send"><span>📤</span><b></b></button>
+</nav>
+<footer>© <a href="https://easylandx.github.io">EasyLandX</a></footer>
+</main>
+<dialog id="result"><h2 id="rtitle"></h2><canvas id="card" width="1080" height="1350"></canvas>
+<div class="row"><button type="button" id="again"></button><button type="button" id="save"></button><button type="button" id="rshare"></button><a class="btn" id="wa" target="_blank" rel="noopener" style="background:#25d366"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp</a></div></dialog>
+<dialog id="help"><h2 id="htitle"></h2><div id="hbody"></div><div class="row"><button type="button" id="close">OK</button></div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),URL_="https://easylandx.github.io/blink/";
+const MP="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0";
+const MODEL="https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const FLAG = {
+es:`<svg viewBox="0 0 750 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>`,
+en:`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>`};
+const R=[
+ {e:"🦉",f:"Owl face closeup.jpg",n:["Gertrude","Gertrude"],x:.5,y:.4,z:1},
+ {e:"🖼️",f:"Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",n:["Lisa","Lisa"],x:.47,y:.24,z:2.4},
+ {e:"🐸",f:"Froschaugen.jpg",n:["Paca","Paca"],x:.5,y:.4,z:1},
+ {e:"🐱",f:"Green-eyed white cat looking at camera.jpg",n:["Biscuit","Croqueta"],x:.5,y:.4,z:1},
+ {e:"🐦",f:"Balaeniceps rex (Schuhschnabel - Shoebill) - Weltvogelpark Walsrode 2010-10.jpg",n:["Barry","Benito"],x:.5,y:.35,z:1},
+ {e:"🐐",f:"Closeup goat portrait.jpg",n:["Nigel","Manolo"],x:.5,y:.4,z:1},
+ {e:"🦙",f:"Llama alpaca animal face.jpg",n:["Gustavo","Gustavo"],x:.5,y:.4,z:1}];
+const T={
+en:{go:"Start",rival:"Rival",send:"Send",again:"Rematch",save:"Save",share:"Share photo",
+ ready:n=>`${n} is waiting. Press Start and keep your eyes open.`,loading:"Warming up the eyeballs…",
+ eyes:"EYES!",face:"Show your face to the camera",
+ nocam:"Please allow the camera, then press Start again.",noload:"The eye detector needs a connection. Please try Start again.",
+ away:"Your face left the game. That counts!",
+ taunts:["Is that all you've got?","Your left eye looks tired.","I can do this all week.","Think of onions.","Feeling a bit dry in there?","I blinked in 2019. It was enough.","Your eyelids are whispering to me.","Imagine a nice long nap."],
+ call:"📞 Your mum is calling…",mum:"Are you eating properly?",goat:"A goat has something to say",
+ win:n=>`${n} wins`,last:s=>`You lasted ${s} seconds`,best:s=>`Your record: ${s} s`,record:"New record!",
+ verdict:["Magnificent collapse.","A brave effort.","Your eyes are made of steel.","Legendary. Scientists want a word."],
+ msg:(s,n)=>`I lasted ${s} seconds against ${n} 👁️ Beat me: ${URL_}`,invite:n=>`Can you out-stare ${n}? 👁️ ${URL_}`,
+ me:"You",photo:"Photo",via:"via Wikimedia Commons",
+ htitle:"How to play",help:["Press Start and allow the camera.","Keep your face in view and your eyes open. On blink, the clock freezes.","Rival changes your opponent. Drag or zoom the photo to line up its eyes. Send shares your time.","Your camera picture stays on your phone. It only leaves if you choose to share it.","Play in good light. Take a break if your eyes feel sore."]},
+es:{go:"Empezar",rival:"Rival",send:"Enviar",again:"Revancha",save:"Guardar",share:"Compartir foto",
+ ready:n=>`${n} te espera. Pulsa Empezar y mantén los ojos abiertos.`,loading:"Calentando los ojos…",
+ eyes:"¡OJOS!",face:"Enseña tu cara a la cámara",
+ nocam:"Permite el uso de la cámara y vuelve a pulsar Empezar.",noload:"El detector de ojos necesita conexión. Vuelve a pulsar Empezar.",
+ away:"Tu cara se ha ido de la partida. ¡Cuenta!",
+ taunts:["¿Eso es todo?","Tu ojo izquierdo tiene cara de sueño.","Puedo estar así toda la semana.","Piensa en cebollas.","¿Se te secan un poquito?","Yo parpadeé en 2019. Me bastó.","Tus párpados me están hablando.","Imagina una buena siesta."],
+ call:"📞 Te llama tu madre…",mum:"¿Estás comiendo bien?",goat:"Una cabra tiene algo que decir",
+ win:n=>`Gana ${n}`,last:s=>`Has aguantado ${s} segundos`,best:s=>`Tu récord: ${s} s`,record:"¡Nuevo récord!",
+ verdict:["Derrumbe espectacular.","Buen intento.","Tienes ojos de acero.","Leyenda. La ciencia quiere conocerte."],
+ msg:(s,n)=>`He aguantado ${s} segundos contra ${n} 👁️ Supérame: ${URL_}`,invite:n=>`¿Puedes aguantarle la mirada a ${n}? 👁️ ${URL_}`,
+ me:"Tú",photo:"Foto",via:"vía Wikimedia Commons",
+ htitle:"Cómo se juega",help:["Pulsa Empezar y permite la cámara.","Mantén la cara a la vista y los ojos abiertos. Al parpadear, el reloj se congela.","Rival cambia de contrincante. Arrastra o amplía la foto para centrar sus ojos. Enviar comparte tu tiempo.","La imagen de tu cámara se queda en tu móvil. Solo sale si decides compartirla.","Juega con buena luz. Descansa si notas los ojos cansados."]}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("blink-lang")||((navigator.language||"").startsWith("es")?"es":"en");
+let ri=0,state="idle",run=0,det=null,stream=null,lastTime=null,shot=null,file=null,audio=null,timers=[];
+const t=()=>T[lang],nm=()=>R[ri].n[lang==="es"?1:0],fmt=s=>lang==="es"?s.toFixed(1).replace(".",","):s.toFixed(1);
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const say=s=>{$("line").textContent=s};
+
+function speak(s,pitch=1){const y=window.speechSynthesis;if(!y)return;y.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=lang==="es"?"es-ES":"en-GB";
+ const v=y.getVoices().find(v=>v.lang.replace("_","-")===u.lang);if(v)u.voice=v;u.pitch=pitch;y.speak(u)}
+function bleat(){if(!audio)return;const a=audio,n=a.currentTime,o=a.createOscillator(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();
+ o.type="sawtooth";o.frequency.setValueAtTime(420,n);o.frequency.linearRampToValueAtTime(300,n+1);l.frequency.value=18;lg.gain.value=45;l.connect(lg).connect(o.frequency);
+ g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+1);o.connect(g).connect(a.destination);o.start(n);l.start(n);o.stop(n+1);l.stop(n+1)}
+
+/* Rival photos: hand-picked Commons files, with their credit */
+const cache={};
+function getPhoto(i){return cache[i]||=(async()=>{const r=await fetch("https://commons.wikimedia.org/w/api.php?format=json&origin=*&action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280&titles="+encodeURIComponent("File:"+R[i].f));
+ const p=Object.values((await r.json()).query.pages)[0].imageinfo[0],m=p.extmetadata||{};
+ return{src:p.thumburl,page:p.descriptionurl,author:new DOMParser().parseFromString(m.Artist?.value||"","text/html").body.textContent.trim().slice(0,50),lic:m.LicenseShortName?.value||""}})().catch(e=>{delete cache[i];throw e})}
+/* each viewer can drag and zoom a face; the choice stays on their phone */
+function frame_(i){try{const s=JSON.parse(store.get("blink-frame-"+i));if(s&&s.z)return s}catch(e){}return{x:R[i].x,y:R[i].y,z:R[i].z}}
+function place(){const f=frame_(ri),p=$("photo"),pos=f.x*100+"% "+f.y*100+"%";p.style.objectPosition=pos;p.style.transformOrigin=pos;p.style.transform=`scale(${f.z})`;$("size").value=f.z}
+const creditText=p=>[t().photo+": "+(p.author||"?"),p.lic,t().via].filter(Boolean).join(" · ");
+async function showRival(){const i=ri,img=$("photo");img.hidden=$("size").hidden=true;img.dataset.ok="";$("emoji").hidden=false;$("emoji").textContent=R[i].e;
+ $("who").textContent=nm();$("credit").textContent="";$("rival").querySelector("span").textContent=R[(i+1)%R.length].e;
+ try{const p=await getPhoto(i);if(i!==ri)return;img.onload=()=>{if(i!==ri)return;img.hidden=$("size").hidden=false;place();img.dataset.ok="1";$("emoji").hidden=true};
+  img.src=p.src;const a=document.createElement("a");a.href=p.page;a.target="_blank";a.rel="noopener";a.textContent=creditText(p);$("credit").replaceChildren(a)}catch(e){}}
+
+async function loadDetector(){if(det)return det;const v=await import(MP+"/vision_bundle.mjs"),files=await v.FilesetResolver.forVisionTasks(MP+"/wasm");
+ const make=d=>v.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
+ return det=await make("GPU").catch(()=>make("CPU"))}
+function eyes(){const r=det.detectForVideo($("me"),performance.now()),c=r.faceBlendshapes?.[0]?.categories;if(!c)return null;
+ const g=n=>c.find(x=>x.categoryName===n)?.score||0;return[g("eyeBlinkLeft"),g("eyeBlinkRight")]}
+
+function stopAll(){run++;timers.forEach(clearTimeout);timers=[];stream?.getTracks().forEach(x=>x.stop());stream=null;$("me").srcObject=null;$("me").hidden=true;
+ $("call").hidden=true;$("count").textContent="";$("zoom").style.transform="";document.querySelectorAll(".fly").forEach(e=>e.remove());window.speechSynthesis?.cancel();
+ state="idle";$("size").hidden=!$("photo").dataset.ok;$("go").disabled=$("rival").disabled=false}
+
+async function start(){if(state!=="idle")return;stopAll();state="busy";$("size").hidden=true;const id=run;$("go").disabled=$("rival").disabled=true;$("time").textContent=fmt(0);say(t().loading);
+ try{audio||=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
+ speak(" ");
+ let s;try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false})}
+ catch(e){if(id===run){stopAll();say(t().nocam)}return}
+ if(id!==run){s.getTracks().forEach(x=>x.stop());return}
+ stream=s;const v=$("me");v.srcObject=s;v.hidden=false;
+ try{await v.play();await loadDetector()}catch(e){if(id===run){stopAll();say(t().noload)}return}
+ if(id!==run)return;say(t().face);
+ /* wait for open eyes, then count down while learning this face's resting value */
+ let t0=0,base=[],begun=0,lostAt=0,nextTaunt=4,nextTrick=7,thr=.45,prevFrame=-1;
+ (function frame(now){if(id!==run)return;requestAnimationFrame(frame);
+  if(v.currentTime===prevFrame)return;prevFrame=v.currentTime;
+  let e;try{e=eyes()}catch(x){stopAll();say(t().noload);return}
+  now=performance.now();const avg=e?(e[0]+e[1])/2:0;
+  if(state==="busy"){
+   if(!e){t0=0;base=[];$("count").textContent="";say(t().face);return}
+   if(!t0){t0=now;say("")}
+   base.push(avg);const left=3-Math.floor((now-t0)/1000);
+   if(left>0){$("count").textContent=left;return}
+   base.sort((a,b)=>a-b);thr=Math.min(.7,Math.max(.42,base[base.length>>1]+.25));
+   if(avg>thr){t0=0;base=[];return}
+   state="play";begun=now;$("count").textContent=t().eyes;speak(t().eyes);later(()=>$("count").textContent="",900);return}
+  if(state!=="play")return;
+  const s=(now-begun)/1000;$("time").textContent=fmt(s);
+  $("zoom").style.transform=`scale(${1+Math.min(s,40)*.012})`;
+  if(e){lostAt=0;if(avg>thr||Math.max(e[0],e[1])>thr+.25){lose(s,false);return}}
+  else{lostAt||=now;if(now-lostAt>1200){lose((lostAt-begun)/1000,true);return}}
+  if(s>nextTaunt){const list=t().taunts,line=list[Math.random()*list.length|0];say(line);speak(line,.7);nextTaunt+=5}
+  if(s>nextTrick){trick();nextTrick+=6+Math.random()*4}
+ })();
+}
+let tn=0;
+function trick(){const k=tn++%3;
+ if(k===0){const f=document.createElement("div");f.className="fly";f.textContent="🐐";f.style.top=20+Math.random()*40+"%";$("stage").append(f);bleat();say(t().goat);later(()=>f.remove(),1400)}
+ else if(k===1){$("call").textContent=t().call;$("call").hidden=false;say(t().call);speak(t().mum,1.4);later(()=>$("call").hidden=true,2800)}
+ else{const f=document.createElement("div");f.className="fly";f.textContent=["🥧","🧦","🐔"][Math.random()*3|0];f.style.top="30%";$("stage").append(f);later(()=>f.remove(),1400)}}
+
+function cover(g,src,x,y,w,h,mirror,f={x:.5,y:.5,z:1}){const fx=f.x,fy=f.y;const sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight,k=Math.max(w/sw,h/sh)*f.z,cw=w/k,ch=h/k;
+ g.save();if(mirror){g.translate(x*2+w,0);g.scale(-1,1)}g.drawImage(src,(sw-cw)*fx,(sh-ch)*fy,cw,ch,x,y,w,h);g.restore()}
+async function lose(s,away){state="done";$("size").hidden=true;
+ /* grab the frame first: this is the blink */
+ const me=document.createElement("canvas"),v=$("me");me.width=v.videoWidth||640;me.height=v.videoHeight||480;me.getContext("2d").drawImage(v,0,0);
+ me.videoWidth=me.width;me.videoHeight=me.height;
+ const best=+store.get("blink-best")||0,record=s>best;if(record)store.set("blink-best",s.toFixed(1));
+ const verdict=t().verdict[s<5?0:s<15?1:s<30?2:3];
+ shot={s,me,verdict,record,away,best:Math.max(s,best)};
+ stopAll();$("time").textContent=fmt(s);say(t().win(nm())+". "+verdict);speak(t().win(nm())+". "+verdict,.6);navigator.vibrate?.([80,50,160]);
+ await drawCard();gtag("event","blink_round",{seconds:Math.round(s),rival:R[ri].n[0]});$("result").showModal()}
+async function drawCard(){const c=$("card"),g=c.getContext("2d"),img=$("photo"),{s,me,verdict,record,away}=shot;
+ g.fillStyle="#2a2366";g.fillRect(0,0,1080,1350);g.textAlign="center";
+ const text=(str,y,size,col="#fff",w=1000)=>{g.font=`900 ${size}px system-ui,sans-serif`;g.fillStyle=col;g.fillText(str,540,y,w)};
+ text(t().win(nm())+"!",105,88,"#ffd23f");
+ if(img.dataset.ok)cover(g,img,40,145,490,620,false,frame_(ri));else{g.font="300px serif";g.fillText(R[ri].e,285,560)}
+ cover(g,me,550,145,490,620,true);
+ g.font="900 40px system-ui,sans-serif";[[nm(),285],[t().me,795]].forEach(([n,x])=>{g.fillStyle="#000a";g.fillRect(x-150,690,300,60);g.fillStyle="#fff";g.fillText(n,x,734,280)});
+ text(t().last(fmt(s)),880,66);text(away?t().away:verdict,960,44,"#ffd23f");
+ text(record?t().record:t().best(fmt(shot.best)),1040,40);text("easylandx.github.io/blink",1215,52,"#ffd23f");
+ try{const p=await getPhoto(ri);text(creditText(p),1310,24,"#c9c4ee")}catch(e){}
+ $("rtitle").textContent=t().win(nm());file=null;
+ try{const b=await new Promise(r=>c.toBlob(r,"image/png"));file=b&&new File([b],"blink.png",{type:"image/png"})}catch(e){}
+ $("rshare").hidden=!(file&&navigator.canShare?.({files:[file]}));$("save").hidden=!file;
+ $("wa").href="https://wa.me/?text="+encodeURIComponent(t().msg(fmt(s),nm()));lastTime=s}
+
+function draw(){document.documentElement.lang=lang==="es"?"es-ES":"en";const L=t();
+ $("lang").innerHTML=FLAG[lang==="en"?"es":"en"];$("lang").setAttribute("aria-label",lang==="en"?"Cambiar a español":"Switch to English");
+ for(const k of["go","rival","send"])$(k).querySelector("b").textContent=L[k];
+ $("again").textContent=L.again;$("save").textContent=L.save;$("rshare").textContent=L.share;
+ $("htitle").textContent=L.htitle;$("hbody").replaceChildren(...L.help.map(x=>Object.assign(document.createElement("p"),{textContent:x})));
+ lastTime=null;$("time").textContent=fmt(0);say(L.ready(nm()));showRival()}
+$("go").onclick=start;
+const save=f=>{store.set("blink-frame-"+ri,JSON.stringify(f));place()};
+$("size").oninput=e=>save({...frame_(ri),z:+e.target.value});
+let drag=null;
+$("photo").onpointerdown=e=>{if(state!=="idle")return;drag={X:e.clientX,Y:e.clientY,f:frame_(ri)};e.target.setPointerCapture(e.pointerId)};
+$("photo").onpointermove=e=>{if(!drag)return;const b=$("stage"),c=v=>Math.min(1,Math.max(0,v));save({z:drag.f.z,x:c(drag.f.x-(e.clientX-drag.X)/b.clientWidth/drag.f.z),y:c(drag.f.y-(e.clientY-drag.Y)/b.clientHeight/drag.f.z)})};
+$("photo").onpointerup=$("photo").onpointercancel=()=>drag=null;
+$("again").onclick=()=>{$("result").close();start()};
+$("rival").onclick=()=>{ri=(ri+1)%R.length;lastTime=null;$("time").textContent=fmt(0);say(t().ready(nm()));showRival()};
+$("send").onclick=()=>{const text=lastTime===null?t().invite(nm()):t().msg(fmt(lastTime),nm());
+ if(navigator.share)navigator.share({text}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener")};
+$("rshare").onclick=()=>navigator.share({files:[file],text:t().msg(fmt(shot.s),nm())}).catch(()=>{});
+$("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="blink.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$("result").onclick=e=>{if(e.target===$("result"))$("result").close()};
+$("lang").onclick=()=>{if(state!=="idle")stopAll();lang=lang==="en"?"es":"en";store.set("blink-lang",lang);draw()};
+$("info").onclick=()=>{if(state!=="idle"){stopAll();say(t().ready(nm()))}$("help").showModal()};
+$("close").onclick=()=>$("help").close();
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&state!=="idle"){stopAll();say(t().ready(nm()))}});
+draw();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
