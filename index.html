@@ -102,7 +102,7 @@ dialog h2{margin-bottom:8px}dialog p{margin-bottom:10px}
 <script>
 "use strict";
 const $=id=>document.getElementById(id),URL_="https://easylandx.github.io/blink/";
-const MP="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0";
+const MP="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 const MODEL="https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 const FLAG = {
 es:`<svg viewBox="0 0 750 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>`,
@@ -172,7 +172,8 @@ async function showRival(){const i=ri,img=$("photo");img.hidden=$("size").hidden
 
 async function loadDetector(){if(det)return det;const v=await import(MP+"/vision_bundle.mjs"),files=await v.FilesetResolver.forVisionTasks(MP+"/wasm");
  const make=d=>v.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
- return det=await make("GPU").catch(()=>make("CPU"))}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ return det=ios?await make("CPU"):await make("GPU").catch(()=>make("CPU"))}
 function eyes(){const r=det.detectForVideo($("me"),performance.now()),c=r.faceBlendshapes?.[0]?.categories;if(!c)return null;
  const g=n=>c.find(x=>x.categoryName===n)?.score||0;return[g("eyeBlinkLeft"),g("eyeBlinkRight")]}
 
@@ -190,9 +191,9 @@ async function start(){if(state!=="idle")return;stopAll();state="busy";$("size")
  try{await v.play();await loadDetector()}catch(e){if(id===run){stopAll();say(t().noload)}return}
  if(id!==run)return;say(t().face);
  /* wait for open eyes, then count down while learning this face's resting value */
- let t0=0,base=[],begun=0,lostAt=0,nextTaunt=4,nextTrick=7,thr=.45,prevFrame=-1;
+ let t0=0,base=[],begun=0,lostAt=0,nextTaunt=4,nextTrick=7,thr=.45,prevFrame=-1,lastLook=0;
  (function frame(now){if(id!==run)return;requestAnimationFrame(frame);
-  if(v.currentTime===prevFrame)return;prevFrame=v.currentTime;
+  if(v.currentTime===prevFrame||performance.now()-lastLook<50)return;lastLook=performance.now();prevFrame=v.currentTime;
   let e;try{e=eyes()}catch(x){stopAll();say(t().noload);return}
   now=performance.now();const avg=e?(e[0]+e[1])/2:0;
   if(state==="busy"){
