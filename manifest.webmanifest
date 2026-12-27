@@ -1,7 +1,7 @@
 {
  "id": "/blink/",
- "name": "Blink! Staring contest",
- "short_name": "Blink!",
+ "name": "Blink",
+ "short_name": "Blink",
  "description": "A staring contest your camera referees. English and Spanish.",
  "start_url": "./",
  "scope": "./",
