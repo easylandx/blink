@@ -77,6 +77,7 @@ dialog h2{margin-bottom:8px}dialog p{margin-bottom:10px}
 #share{background:#25d366;border:0}#share svg{width:24px;height:24px;fill:#fff}
 #logo{width:38px;height:38px;border-radius:10px;flex:none}
 @media(max-width:420px){header{gap:6px}#logo{width:32px;height:32px}h1{font-size:1.45rem}.tools{gap:5px}.tools>*{width:36px;height:36px}}
+#duel{display:block;text-align:center;padding:12px;border-radius:30px;background:#ff2bd6;color:#1e1e2b;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -94,6 +95,7 @@ dialog h2{margin-bottom:8px}dialog p{margin-bottom:10px}
  <button type="button" id="rival"><span>🦉</span><b></b></button>
  <button type="button" id="send"><span>📤</span><b></b></button>
 </nav>
+<a id="duel" href="duel.html"></a>
 <footer>© <a href="https://easylandx.github.io">EasyLandX</a></footer>
 </main>
 <dialog id="result"><h2 id="rtitle"></h2><canvas id="card" width="1080" height="1350"></canvas>
@@ -130,7 +132,7 @@ en:{go:"Start",rival:"Rival",send:"Send",again:"Rematch",save:"Save",share:"Shar
  verdict:["Magnificent collapse.","A brave effort.","Your eyes are made of steel.","Legendary. Scientists want a word."],
  msg:(s,n)=>`I lasted ${s} seconds against ${n} 👁️ Beat me: ${URL_}`,invite:n=>`Can you out-stare ${n}? 👁️ ${URL_}`,
  me:"You",photo:"Photo",via:"via Wikimedia Commons",
- htitle:"How to play",help:["Press Start and allow the camera.","Keep your face in view and your eyes open. On blink, the clock freezes.","Rival changes your opponent. Drag or zoom the photo to line up its eyes. Send shares your time.","Your camera picture stays on your phone. It only leaves if you choose to share it.","Play in good light. Take a break if your eyes feel sore."]},
+ htitle:"How to play",help:["Press Start and allow the camera.","Keep your face in view and your eyes open. On blink, the clock freezes.","Rival changes your opponent. Drag or zoom the photo to line up its eyes. Send shares your time.","Against animals, your camera picture stays on your phone. It only leaves if you share it, or in a friend duel, where it goes live to your friend.","Play in good light. Take a break if your eyes feel sore."]},
 es:{go:"Empezar",rival:"Rival",send:"Enviar",again:"Revancha",save:"Guardar",share:"Compartir foto",
  ready:n=>`${n} te espera. Pulsa Empezar y mantén los ojos abiertos.`,loading:"Calentando los ojos…",
  eyes:"¡OJOS!",face:"Enseña tu cara a la cámara",
@@ -142,7 +144,7 @@ es:{go:"Empezar",rival:"Rival",send:"Enviar",again:"Revancha",save:"Guardar",sha
  verdict:["Derrumbe espectacular.","Buen intento.","Tienes ojos de acero.","Leyenda. La ciencia quiere conocerte."],
  msg:(s,n)=>`He aguantado ${s} segundos contra ${n} 👁️ Supérame: ${URL_}`,invite:n=>`¿Puedes aguantarle la mirada a ${n}? 👁️ ${URL_}`,
  me:"Tú",photo:"Foto",via:"vía Wikimedia Commons",
- htitle:"Cómo se juega",help:["Pulsa Empezar y permite la cámara.","Mantén la cara a la vista y los ojos abiertos. Al parpadear, el reloj se congela.","Rival cambia de contrincante. Arrastra o amplía la foto para centrar sus ojos. Enviar comparte tu tiempo.","La imagen de tu cámara se queda en tu móvil. Solo sale si decides compartirla.","Juega con buena luz. Descansa si notas los ojos cansados."]}};
+ htitle:"Cómo se juega",help:["Pulsa Empezar y permite la cámara.","Mantén la cara a la vista y los ojos abiertos. Al parpadear, el reloj se congela.","Rival cambia de contrincante. Arrastra o amplía la foto para centrar sus ojos. Enviar comparte tu tiempo.","En el modo animales, la imagen de tu cámara se queda en tu móvil. Solo sale si la compartes, o en un duelo, donde tu rival la ve en directo.","Juega con buena luz. Descansa si notas los ojos cansados."]}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get("blink-lang")||((navigator.language||"").startsWith("es")?"es":"en");
 let ri=0,state="idle",run=0,det=null,stream=null,lastTime=null,shot=null,file=null,audio=null,timers=[];
@@ -255,7 +257,7 @@ async function drawCard(){const c=$("card"),g=c.getContext("2d"),img=$("photo"),
  $("rshare").hidden=!(file&&navigator.canShare?.({files:[file]}));$("save").hidden=!file;
  $("wa").href="https://wa.me/?text="+encodeURIComponent(t().msg(fmt(s),nm()));lastTime=s}
 
-function draw(){document.documentElement.lang=lang==="es"?"es-ES":"en";const L=t();
+function draw(){$("duel").textContent=lang==="es"?"👥 Reta a un amigo":"👥 Challenge a friend";document.documentElement.lang=lang==="es"?"es-ES":"en";const L=t();
  $("lang").innerHTML=FLAG[lang==="en"?"es":"en"];$("lang").setAttribute("aria-label",lang==="en"?"Cambiar a español":"Switch to English");
  for(const k of["go","rival","send"])$(k).querySelector("b").textContent=L[k];
  $("again").textContent=L.again;$("save").textContent=L.save;$("rshare").textContent=L.share;
