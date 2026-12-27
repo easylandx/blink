@@ -38,7 +38,7 @@ $("cam").onclick=async()=>{$("cam").disabled=true;say(T.load);
 function connect(){peer=host?new Peer(rnd()):new Peer();
  peer.on("open",id=>{if(conn)return;if(!host){say(T.joining);return join()}
   const link=location.origin+location.pathname+"?r="+id+"&l="+(es?"es":"en");
-  const m=encodeURIComponent(T.invite+" "+link);if(/iphone|ipad|ipod|android/i.test(navigator.userAgent)){$("wa").href="whatsapp://send?text="+m}else{$("wa").href="https://web.whatsapp.com/send?text="+m;$("wa").target="_blank";$("wa").rel="noopener"}$("wa").hidden=false;say(T.wait)});
+  const m=encodeURIComponent(T.invite+" "+link);if(/iphone|ipad|ipod|android/i.test(navigator.userAgent)){$("wa").href="https://wa.me/?text="+m;$("wa").target="_blank";$("wa").rel="noopener"}else{$("wa").href="https://web.whatsapp.com/send?text="+m;$("wa").target="_blank";$("wa").rel="noopener"}$("wa").hidden=false;say(T.wait)});
  peer.on("connection",c=>{if(conn&&conn.open)return c.close();wire(c)});
  peer.on("call",c=>{call=c;c.answer(stream);video(c)});
  peer.on("error",e=>{if(e.type==="peer-unavailable"&&!host)setTimeout(join,3000);else if(!conn)say(T.err)})}
