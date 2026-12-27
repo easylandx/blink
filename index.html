@@ -272,7 +272,7 @@ $("photo").onpointerup=$("photo").onpointercancel=()=>drag=null;
 $("again").onclick=()=>{$("result").close();start()};
 $("rival").onclick=()=>{ri=(ri+1)%R.length;lastTime=null;$("time").textContent=fmt(0);say(t().ready(nm()));showRival()};
 /* same direct WhatsApp link as the top button */
-function waLink(a,text){const m=encodeURIComponent(text);if(/iphone|ipad|ipod|android/i.test(navigator.userAgent)){a.href="https://wa.me/?text="+m;a.removeAttribute("target")}else{a.href="https://web.whatsapp.com/send?text="+m;a.target="_blank";a.rel="noopener"}}
+function waLink(a,text){const m=encodeURIComponent(text);if(/iphone|ipad|ipod|android/i.test(navigator.userAgent)){a.href="whatsapp://send?text="+m;a.removeAttribute("target")}else{a.href="https://web.whatsapp.com/send?text="+m;a.target="_blank";a.rel="noopener"}}
 $("send").onclick=function(){waLink(this,lastTime===null?t().invite(nm()):t().msg(fmt(lastTime),nm()))};
 $("rshare").onclick=()=>navigator.share({files:[file],text:t().msg(fmt(shot.s),nm())}).catch(()=>{});
 $("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="blink.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
@@ -287,7 +287,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 <script>
 document.getElementById("share").addEventListener("click",function(){
 const es=document.documentElement.lang.startsWith("es"),m=encodeURIComponent((es?"¿Aguantas sin parpadear? Blink":"Can you keep your eyes open? Blink")+" https://easylandx.github.io/blink/");
-if(/iphone|ipad|ipod|android/i.test(navigator.userAgent)){this.href="https://wa.me/?text="+m}else{this.href="https://web.whatsapp.com/send?text="+m;this.target="_blank";this.rel="noopener"}});
+if(/iphone|ipad|ipod|android/i.test(navigator.userAgent)){this.href="whatsapp://send?text="+m}else{this.href="https://web.whatsapp.com/send?text="+m;this.target="_blank";this.rel="noopener"}});
 </script>
 </body>
 </html>
