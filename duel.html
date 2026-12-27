@@ -35,10 +35,21 @@ $("cam").onclick=async()=>{$("cam").disabled=true;say(T.load);
  try{await detector();connect()}catch(e){say(T.err);return}
  $("cam").hidden=true;requestAnimationFrame(frame)};
 
+const openLink = href => { const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+// opens WhatsApp straight away: app scheme on phones, WhatsApp Web on computers (no wa.me landing page)
+const openWhatsApp = text => {
+  const q = encodeURIComponent(text), ua = navigator.userAgent;
+  const android = /Android/i.test(ua);
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  const web = "https://wa.me/?text=" + q;
+  if (android) location.href = "intent://send?text=" + q + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"; // straight into the app, wa.me only if it is not installed
+  else if (ios) { const a = document.createElement("a"); a.href = web; document.body.appendChild(a); a.click(); a.remove(); } // universal link: the app opens with no "open in WhatsApp?" prompt
+  else openLink("https://web.whatsapp.com/send?text=" + q);
+};
 function connect(){peer=host?new Peer(rnd()):new Peer();
  peer.on("open",id=>{if(conn)return;if(!host){say(T.joining);return join()}
   const link=location.origin+location.pathname+"?r="+id+"&l="+(es?"es":"en");
-  const m=encodeURIComponent(T.invite+" "+link);if(/iphone|ipad|ipod|android/i.test(navigator.userAgent)){$("wa").href="whatsapp://send?text="+m}else{$("wa").href="https://web.whatsapp.com/send?text="+m;$("wa").target="_blank";$("wa").rel="noopener"}$("wa").hidden=false;say(T.wait)});
+  $("wa").href="#";$("wa").onclick=e=>{e.preventDefault();openWhatsApp(T.invite+" "+link)};$("wa").hidden=false;say(T.wait)});
  peer.on("connection",c=>{if(conn&&conn.open)return c.close();wire(c)});
  peer.on("call",c=>{call=c;c.answer(stream);video(c)});
  peer.on("error",e=>{if(e.type==="peer-unavailable"&&!host)setTimeout(join,3000);else if(!conn)say(T.err)})}
